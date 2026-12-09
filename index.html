@@ -9,6 +9,7 @@
 <body>
 </head><body>
 <title>Landscape Climate Resilience</title>
+<meta name="claude:search" content="A team working draft that maps climate resilience across WWF priority landscapes in Africa. Browse by place on a map, compare countries question by question, or explore themes such as drought, fire or early warning in an overview grid. Every finding shows its source, page and a confidence rating.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
 <style>
@@ -17,7 +18,7 @@
   --bg:#ffffff; --panel:#ffffff; --soft:#f4f2ea; --ink:#000000; --muted:#555555; --line:#dcdcdc;
   --bar:#000000; --bar-ink:#ffffff;
   --accent:#007932; --accent-ink:#ffffff;
-  --kaza:#f07d00; --soknot:#da1d52; --congo:#007932; --other:#00728f; --salonga:#7b8427; --virunga:#6e4a9e; --outside:#9a681c;
+  --kaza:#f07d00; --soknot:#da1d52; --congo:#007932; --other:#00728f; --salonga:#7b8427; --virunga:#6e4a9e; --ruvuma:#1d2f6f; --outside:#9a681c;
   --hi:#00602a; --hi-bg:#dcefe2; --med:#5c4a00; --med-bg:#fbefa6; --lo:#a3123c; --lo-bg:#f9dbe3;
   --off:#00728f; --off-bg:#dcedf1; --oth:#812990; --oth-bg:#efe1f2;
   --land:#ebe8dc; --land-line:#c4bc8e; --sea:#f7f7f7;
@@ -26,14 +27,14 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#111111; --panel:#1b1b1b; --soft:#232320; --ink:#f2f2f2; --muted:#a8a8a8; --line:#333333;
   --bar:#000000; --bar-ink:#ffffff; --accent:#8cc63f; --accent-ink:#0b0b0b;
-  --kaza:#f5a54a; --soknot:#f0648a; --congo:#5fbf6e; --other:#3fb5cf; --salonga:#b7c25a; --virunga:#ad8fd6; --outside:#c99a55;
+  --kaza:#f5a54a; --soknot:#f0648a; --congo:#5fbf6e; --other:#3fb5cf; --salonga:#b7c25a; --virunga:#ad8fd6; --ruvuma:#4f66f5; --outside:#c99a55;
   --hi:#9be0ad; --hi-bg:#163322; --med:#f5d200; --med-bg:#3a3410; --lo:#f58fab; --lo-bg:#3d1822;
   --off:#7fcde0; --off-bg:#12303a; --oth:#d59be0; --oth-bg:#341b3a;
   --land:#2a2924; --land-line:#57523a; --sea:#151515; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#111111; --panel:#1b1b1b; --soft:#232320; --ink:#f2f2f2; --muted:#a8a8a8; --line:#333333;
   --bar:#000000; --bar-ink:#ffffff; --accent:#8cc63f; --accent-ink:#0b0b0b;
-  --kaza:#f5a54a; --soknot:#f0648a; --congo:#5fbf6e; --other:#3fb5cf; --salonga:#b7c25a; --virunga:#ad8fd6; --outside:#c99a55;
+  --kaza:#f5a54a; --soknot:#f0648a; --congo:#5fbf6e; --other:#3fb5cf; --salonga:#b7c25a; --virunga:#ad8fd6; --ruvuma:#4f66f5; --outside:#c99a55;
   --hi:#9be0ad; --hi-bg:#163322; --med:#f5d200; --med-bg:#3a3410; --lo:#f58fab; --lo-bg:#3d1822;
   --off:#7fcde0; --off-bg:#12303a; --oth:#d59be0; --oth-bg:#341b3a;
   --land:#2a2924; --land-line:#57523a; --sea:#151515; color-scheme:dark}
@@ -172,7 +173,7 @@ body.compact td.src-c,body.compact th.src-h,body.compact .confnote{display:none}
 .c-hi{color:var(--hi);background:var(--hi-bg)} .c-med{color:var(--med);background:var(--med-bg)} .c-lo{color:var(--lo);background:var(--lo-bg)}
 .confnote{display:block;font-size:12px;color:var(--muted);margin-top:4px}
 .tag{font-size:10.5px;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:.03em}
-.tag-off{color:var(--off);background:var(--off-bg)} .tag-oth{color:var(--oth);background:var(--oth-bg)}
+.tag-off{color:var(--off);background:var(--off-bg)} .tag-oth{color:var(--oth);background:var(--oth-bg)} .tag-wwf{color:var(--bg);background:var(--ink)}
 .tick{font-size:11px;font-weight:800;padding:1px 6px;border-radius:3px;color:var(--hi);background:var(--hi-bg)}
 .tick.open{color:var(--lo);background:var(--lo-bg)}
 /* compare */
@@ -196,6 +197,58 @@ mark{background:var(--med-bg);color:inherit;padding:0 1px}
 .bcard h2{font-size:22px;margin:4px 0 10px}
 .bcard .src-line{font-size:13px;color:var(--muted)}
 .bcard li{margin-bottom:8px}
+details.lib-group{margin:0!important}
+details.lib-group>summary{padding:12px 0!important;margin-bottom:0!important}
+details.lib-group[open]>summary{margin-bottom:12px!important}
+a.pgl{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}a.pgl:hover{color:var(--accent);text-decoration-style:solid}
+
+/* nav dropdown */
+.navdd{position:relative;display:flex}
+.navdd>button{background:none;border:0;cursor:pointer;padding:6px 7px;text-decoration:none;color:#d6d6d6;font:inherit;font-weight:700;font-size:13.5px;white-space:nowrap}
+.navdd>button:hover,.navdd.open>button{color:#fff}
+.navdd>button[aria-current="page"]{background:#fff;color:#000}
+.navdd .ddm{display:none;position:absolute;top:100%;left:0;z-index:60;background:#000;box-shadow:var(--sh2);min-width:280px;padding:6px 0}
+.navdd.open .ddm{display:block}
+@media (hover:hover){.navdd:hover .ddm{display:block}}
+.navdd .ddm a{display:block;padding:9px 14px!important;color:#d6d6d6;white-space:nowrap}
+.navdd .ddm a:hover{color:#fff;background:#222}
+.navdd .ddm a[aria-current="page"]{background:#fff;color:#000}
+.bvul{max-width:none}
+.bcard{border:0!important;box-shadow:var(--sh)}
+
+/* icons, key points, bands, strongest rows */
+svg.ic{width:1.05em;height:1.05em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:square;stroke-linejoin:miter;vertical-align:-.15em;margin-right:.4em}
+svg.ic.big{width:1.15em;height:1.15em;margin-right:.45em}
+svg.ic.h1{width:.9em;height:.9em;stroke-width:2.2;margin-right:.3em;vertical-align:-.08em}
+section.q h2{display:flex;align-items:center;flex-wrap:wrap}
+.thstrip a,.qnav a{display:inline-flex;align-items:center}
+.qnav a .qt{margin-left:.3em}
+.qcard .n{display:flex;align-items:center}
+.gl .t{display:flex;align-items:center}
+.thcard b{display:flex;align-items:center}
+.keypts{background:var(--panel);box-shadow:var(--sh);padding:14px 18px 10px;margin:18px 0 6px}
+.keypts h2{font-size:15px;text-transform:uppercase;margin:0 0 8px}
+.keypts ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.keypts li a{display:flex;gap:2px;align-items:flex-start;padding:7px 4px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line);line-height:1.5}
+.keypts li:first-child a{border-top:0}
+.keypts li a:hover{background:var(--soft)}
+.keypts li svg.ic{margin-top:.22em;width:1.15em;height:1.15em}
+.keypts li b{margin-right:.35em}
+:root{--band:#f5f4ef}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--band:#161615}}
+:root[data-theme="dark"]{--band:#161615}
+main#app>section.q:nth-of-type(even){background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);padding-top:6px;padding-bottom:14px}
+.clipbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
+.tbl:not(.clip) .clipnote{display:none}
+.clipnote{font-size:13px;color:var(--muted)}
+.clipbar .morebtn{margin:0}
+.hmtab tr.tot th,.hmtab tr.tot td{background:var(--soft);border-top:2px solid var(--ink)}
+.hmtab tr.tot th.pl{font-weight:800;font-size:12.5px}
+.hmtab tr.tot td.hm{font-weight:800;color:var(--ink);text-align:center;font-size:13px}
+.hmtab tr.tot td.hm span{display:block;padding:4px 0;cursor:help}
+.hmtab tr.tot th.pl::before{display:none}
+.totsub{white-space:normal;display:block;font-weight:500;font-size:11px;color:var(--muted);line-height:1.3;max-width:220px}
+.thnote p{margin:0 0 10px}
 /* library */
 .lib-group{margin-top:22px}
 .lib-group h2{font-size:18px;margin-bottom:8px}
@@ -406,6 +459,118 @@ details.lib-group{margin-bottom:6px}
   a{color:#000}
   footer{background:#fff;color:#000;border-top:1px solid #999}
 }
+/* themes */
+.thk{font-size:20px;text-transform:uppercase;margin-top:26px}
+.thsub{color:var(--muted);font-size:14px;margin:4px 0 12px;max-width:80ch}
+.thnote{color:var(--muted);font-size:13px;margin-top:14px;max-width:90ch}
+.thcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.thcard{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;text-decoration:none;color:var(--ink);display:grid;gap:4px;align-content:start;border-top:4px solid var(--ink)}
+.thcard.response{border-top-color:var(--accent)}
+.thcard:hover{background:var(--soft)}
+.thcard b{font-size:16px}
+.thcard span{font-size:13px;color:var(--muted)}
+.thcard .meta{font-weight:700;color:var(--ink);margin-top:2px}
+.hmlegend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted);margin:0 0 8px}
+.hmlegend .sw{display:inline-flex;gap:5px;align-items:center}
+.hmlegend i{display:inline-block;width:22px;height:16px;border-radius:3px;font-style:normal;text-align:center;line-height:14px;border:1px solid var(--line)}
+.hmwrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel);-webkit-overflow-scrolling:touch}
+.hmtab{border-collapse:separate;border-spacing:2px;font-size:13px;width:auto}
+.hmtab th,.hmtab td{padding:0}
+.hmtab th.pl{text-align:left;font-weight:600;padding:4px 10px 4px 8px;position:sticky;left:0;background:var(--panel);z-index:1;border-left:4px solid var(--gc,transparent);white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis}
+.hmtab thead th.pl{border-left:0;vertical-align:bottom}
+.hmtab th.pl a{color:var(--ink);text-decoration:none}
+.hmtab th.pl a:hover{text-decoration:underline}
+.hmtab th.vt{height:150px;vertical-align:bottom;width:48px}
+.hmtab th.vt a{display:block;writing-mode:vertical-rl;transform:rotate(180deg);margin:0 auto;padding:6px 0;color:var(--ink);text-decoration:none;font-weight:700;font-size:12.5px;line-height:1.15;max-height:148px}
+.hmtab th.vt.response a{color:var(--accent)}
+.hmtab th.vt a:hover{text-decoration:underline}
+.hmtab tr.gsep th{text-align:left;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 8px 2px;border-bottom:2px solid var(--gc);position:sticky;left:0;background:var(--panel)}
+td.hm{text-align:center;height:30px;min-width:40px;border-radius:3px}
+td.hm a{display:flex;align-items:center;justify-content:center;height:100%;min-height:30px;text-decoration:none;font-weight:700;color:inherit;border-radius:3px}
+td.hm a:hover,td.hm a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.hm.l0{color:var(--muted);background:transparent}
+.hm.l1{background:color-mix(in srgb,var(--accent) 14%,var(--panel));color:var(--ink)}
+.hm.l2{background:color-mix(in srgb,var(--accent) 34%,var(--panel));color:var(--ink)}
+.hm.l3{background:color-mix(in srgb,var(--accent) 62%,var(--panel));color:var(--accent-ink)}
+.hm.l4{background:var(--accent);color:var(--accent-ink)}
+.hmlegend i.hm{color:inherit}
+.th-h{border-left-color:var(--ink)}
+.th-h.response{border-left-color:var(--accent)}
+.th-h .kind{background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:3px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.th-h.response .kind{background:var(--accent);color:var(--accent-ink)}
+.th-h .inplace{font-weight:600;color:var(--muted)}
+.thplace{border-left:4px solid var(--gc);padding-left:12px;margin:14px 0 18px}
+.thplace h3{font-size:16px;margin:0 0 6px}
+.thplace h3 a{color:var(--ink)}
+.empty-s{color:var(--muted);font-style:italic}
+.qnav .meta{font-weight:600;opacity:.7}
+.thmap .map-zone{fill-opacity:0;opacity:1;stroke-width:calc(1.2px * var(--zs,1));stroke-dasharray:4 3;pointer-events:none}
+.thmap .map-zone.swio{stroke-width:calc(10px * var(--zs,1));stroke-opacity:.25;stroke-dasharray:none}
+.thmap .map-lbl{display:none}
+.thmap .hz.tl0 .map-c.focus{fill:var(--land);cursor:default}
+.thmap .hz.tl1 .map-c.focus{fill:color-mix(in srgb,var(--accent) 20%,var(--land))}
+.thmap .hz.tl2 .map-c.focus{fill:color-mix(in srgb,var(--accent) 42%,var(--land))}
+.thmap .hz.tl3 .map-c.focus{fill:color-mix(in srgb,var(--accent) 68%,var(--land))}
+.thmap .hz.tl4 .map-c.focus{fill:var(--accent)}
+.thmap .hz.sel .map-c.focus{stroke:var(--ink);stroke-width:calc(2px * var(--zs,1))}
+.thmap .hz[href]:hover .map-c.focus{stroke:var(--ink);stroke-width:calc(1.6px * var(--zs,1))}
+.thstrip{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.thstrip a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;color:var(--ink);background:var(--panel);font-size:13.5px;font-weight:600}
+.thstrip a.response{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.thstrip a:hover{background:var(--soft)}
+.hmtab thead th,.hmtab tbody th{background:var(--panel);color:var(--ink);text-transform:none;letter-spacing:0;border-bottom:0}
+.hmtab th.pl{font-size:13px}
+.hmtab th.vt.hazard a{color:var(--ink)}
+.thmap .map-cl{font-size:calc(11px * var(--zs,1))}
+.thmap .map-cl.other{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{.hmtab th.vt{height:auto}.hmtab th.vt a{writing-mode:horizontal-tb;transform:none}}
+
+/* ---------- Flat square design (Dec 2026): sharp corners, no coloured outlines, shadows, square colour swatches ---------- */
+:root{--sh:0 1px 2px rgba(0,0,0,.10),0 3px 10px rgba(0,0,0,.07);--sh2:0 2px 4px rgba(0,0,0,.12),0 8px 22px rgba(0,0,0,.10)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sh:0 1px 2px rgba(0,0,0,.6),0 4px 14px rgba(0,0,0,.5);--sh2:0 2px 6px rgba(0,0,0,.7),0 10px 26px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--sh:0 1px 2px rgba(0,0,0,.6),0 4px 14px rgba(0,0,0,.5);--sh2:0 2px 6px rgba(0,0,0,.7),0 10px 26px rgba(0,0,0,.6)}
+*,*::before,*::after{border-radius:0!important}
+/* boxes: one neutral hairline or none, plus a shadow */
+.tbl,.hmwrap,.gcard,.qcard,.gl,.stat,.res,details.cmp,details.src,.ngcard,.thcard,.picker,.viewmenu>div,.mapwrap,#map{box-shadow:var(--sh)}
+.tbl,.hmwrap{border:0}
+.gcard,.qcard,.gl,.stat,.res,details.cmp,.ngcard,.thcard{border:0!important;background:var(--panel)}
+.stat,.gl{background:var(--panel)}
+a.qcard:hover,a.gl:hover,a.res:hover,a.stat:hover,a.thcard:hover{box-shadow:var(--sh2)}
+.sidecol,.pg,.cmpnote,.thplace,.th-h{border:0!important;padding-left:0}
+.sidecol{padding-top:0}
+.qsum{border-left:3px solid var(--line)}
+.hmtab tr.gsep th{border-bottom:1px solid var(--line)}
+.thstrip a,.thstrip a.response{border-color:var(--line)}
+/* square colour swatch before landscape names */
+.gcard h2::before,details.cmp>summary b::before,.res .where::before,.ngcard h2::before,.sidecol h2::before,.thplace h3::before,.pg::before,.cmpnote::before,.hmtab tr.gsep th::before{content:"";display:inline-block;width:.62em;height:.62em;background:var(--gc);margin-right:.5em;vertical-align:.06em;flex:none}
+.cmpnote::before{vertical-align:.02em}
+.legend i,.lgdot{border-radius:0!important}
+/* chips and badges: square, flat */
+.chip{background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.chip:hover{border-color:var(--ink);box-shadow:var(--sh)}
+.conf{padding:2px 7px}
+/* tables */
+.chip.sw::before{content:"";width:.6em;height:.6em;background:var(--gc);flex:none}
+.mapcard{border:0!important;box-shadow:var(--sh)}
+.hmtab th.pl{border-left:0!important}
+.hmtab tbody th.pl::before{content:"";display:inline-block;width:.6em;height:.6em;background:var(--gc);margin-right:.45em}
+td:first-child,td.long:first-child{font-weight:600}
+
+/* library */
+details.lib-group>summary{align-items:center;flex-wrap:wrap}
+details.lib-group>summary h2::before{content:"";display:inline-block;width:.6em;height:.6em;background:var(--gc,transparent);margin-right:.5em;vertical-align:.08em}
+details.lib-group.lib-x>summary h2::before{display:none}
+.libcs{color:var(--muted);font-size:14px}
+details.lib-ent{background:var(--panel);box-shadow:var(--sh);margin:0 0 10px}
+details.lib-ent>summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:10px 14px}
+details.lib-ent>summary b{font-size:15.5px}
+.libgo{margin-left:auto;font-size:13px}
+.libbody{padding:0 14px 12px}
+details.lib-group>.libbody{padding:0 0 8px}
+.libsub{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+.libul{margin:0;padding-left:18px;font-size:14px}.libul li{margin:4px 0}
+.libtoc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 18px;align-items:center}
 </style>
 
 <a class="skip" href="#app">Skip to content</a>
@@ -413,10 +578,10 @@ details.lib-group{margin-bottom:6px}
   <a class="brand" href="#map">Landscape Climate Resilience <small title="Team working draft; not an official or WWF publication">Team draft · not an official WWF publication</small></a>
   <nav class="main" aria-label="Main">
     <a href="#map" data-nav="map">Map</a>
-    <a href="#compare-hazards" data-nav="compare">Compare</a>
-    <a href="#scores" data-nav="scores">Scores</a>
-    <a href="#bonus" data-nav="bonus">Bonus points</a>
-    <a href="#evidence" data-nav="evidence">Evidence base</a>
+    <a href="#themes" data-nav="themes">Themes</a>
+    <div class="navdd"><button type="button" data-nav="compare" aria-expanded="false" aria-haspopup="true">Compare <span aria-hidden="true">▾</span></button>
+      <div class="ddm" role="menu"><a role="menuitem" href="#compare-hazards" data-sub="cmp">Compare areas by questions</a><a role="menuitem" href="#vulnerability" data-sub="vul">Compare landscapes by vulnerability</a><a role="menuitem" href="#scores" data-sub="sco">Compare countries by ND-GAIN Index</a></div></div>
+    <a href="#bonus" data-nav="bonus">Additional information</a>
     <a href="#library" data-nav="library">Library</a>
     <a href="#about" data-nav="about">About the data</a>
   </nav>
@@ -430,15 +595,15 @@ details.lib-group{margin-bottom:6px}
 </div></header>
 <div id="tip" role="tooltip"></div>
 <main class="wrap" id="app" tabindex="-1"><p class="empty">Loading the analysis…</p></main>
-<footer><div class="wrap">Team working draft built from the doc “Climate Resilience by Country”; not an official publication. Page references are to the printed page of each source. <span class="tag tag-off">Official</span> = government submission; <span class="tag tag-oth">Other</span> = evaluations, studies and similar.</div></footer>
+<footer><div class="wrap">Team working draft built from the doc “Climate Resilience by Country”; not an official publication. Page references are to the printed page of each source. <span class="tag tag-off">Official</span> = government submission; <span class="tag tag-oth">Other</span> = evaluations, studies and similar; <span class="tag tag-wwf">WWF</span> = written, co-written or commissioned by WWF.</div></footer>
 
 <script>
 (function(){
 function qLab(e,q){const i=Q.indexOf(q);if(q[0]==='works'&&e&&!e.q.techniques&&e.q.works)return ['Q3–4','Techniques in use and what works'];return ['Q'+(i+1),q[1]]}
 const Q=[["hazards","Climate hazards","What dangers, and where"],["actions","Actions under way","What is already being done"],["techniques","Techniques in use","Methods in use, and where"],["works","What works","Evidence on effectiveness"],["future","Future measures","Planned or recommended"]];
-const GCOL={kaza:"var(--kaza)",soknot:"var(--soknot)",congo:"var(--congo)",salonga:"var(--salonga)",virunga:"var(--virunga)",other:"var(--other)",outside:"var(--outside)"};
-const GSHORT={kaza:"KAZA",soknot:"SOKNOT",congo:"Congo Basin",salonga:"Salonga",virunga:"Greater Virunga",other:"SW Indian Ocean",outside:"Outside the landscapes"};
-const MEMBERS={"kaza-landscape":["angola","botswana","namibia","zambia","zimbabwe"],"soknot-landscape":["kenya","tanzania"],"congo-basin-landscape":["central-african-republic","cameroon","gabon","republic-of-congo"],"greater-virunga-landscape":["dr-congo"],"salonga-national-park":["dr-congo"],"south-west-indian-ocean-seascape":["mozambique","madagascar","tanzania","kenya"]};
+const GCOL={kaza:"var(--kaza)",soknot:"var(--soknot)",congo:"var(--congo)",salonga:"var(--salonga)",virunga:"var(--virunga)",ruvuma:"var(--ruvuma)",other:"var(--other)",outside:"var(--outside)"};
+const GSHORT={kaza:"KAZA",soknot:"SOKNOT",congo:"Congo Basin",salonga:"Salonga",virunga:"Greater Virunga",ruvuma:"Ruvuma",other:"SW Indian Ocean",outside:"Outside the landscapes"};
+const MEMBERS={"kaza-landscape":["angola","botswana","namibia","zambia","zimbabwe"],"soknot-landscape":["kenya","tanzania"],"congo-basin-landscape":["central-african-republic","cameroon","gabon","republic-of-congo"],"greater-virunga-landscape":["dr-congo"],"salonga-national-park":["dr-congo"],"ruvuma-landscape":["tanzania","mozambique"],"south-west-indian-ocean-seascape":["mozambique","madagascar","tanzania","kenya"]};
 const ROWS_SHOWN=6;
 let D=null, ENT={};
 const app=document.getElementById('app');
@@ -521,18 +686,52 @@ function effCell(c){const raw=strip(c).trim();if(!raw||raw==='-'||raw==='—')re
   else k=['Partly','eff-part'];
   let note=raw;const lw=k[0].toLowerCase();if(lo===lw)note='';else if(lo.startsWith(lw))note=raw.slice(k[0].length).replace(/^[\s:;,(]+/,'').replace(/\)$/,'');
   return `<span class="eff ${k[1]}">${k[0]}</span>${note?`<span class="effnote">${esc(note)}</span>`:''}`}
+
+const ICP={
+ hazards:'<path d="M12 3 22 20H2Z"/><path d="M12 9v5M12 16.5v1.5"/>',
+ actions:'<path d="M4 4h16v16H4Z"/><path d="M10 8l6 4-6 4Z"/>',
+ techniques:'<path d="M4 20 13 11"/><path d="M11 6l4-3 6 6-3 4Z"/>',
+ works:'<path d="M4 4h16v16H4Z"/><path d="M8 12l3 3 5-6"/>',
+ future:'<path d="M5 19 19 5"/><path d="M9 5h10v10"/>',
+ drought:'<circle cx="12" cy="9" r="3.5"/><path d="M12 2v2M5 9H3M21 9h-2M6.5 3.5l1.4 1.4M17.5 3.5l-1.4 1.4"/><path d="M2 20h20M8 20l2-2-1-2M15 20l-2-2 2-2"/>',
+ floods:'<path d="M2 7q2.5-2 5 0t5 0 5 0 5 0M2 12q2.5-2 5 0t5 0 5 0 5 0M2 17q2.5-2 5 0t5 0 5 0 5 0"/>',
+ 'cyclones-coast':'<circle cx="12" cy="12" r="2.2"/><path d="M4 10a8 8 0 0 1 14-4.5M20 14a8 8 0 0 1-14 4.5"/>',
+ fire:'<path d="M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 3 2 4 5 4 7 1-1 2-2 2-4 2 2 2 4 2 7 0 3-2 6-6 6Z"/>',
+ heat:'<path d="M10 4a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0Z"/><path d="M12 9v7"/>',
+ rainfall:'<path d="M6 14a4 4 0 0 1 1-8 5 5 0 0 1 10 1 3.5 3.5 0 0 1 0 7Z"/><path d="M8 18l-1 3M13 18l-1 3M17 17v2"/>',
+ water:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/>',
+ farming:'<path d="M12 21V11"/><path d="M12 11c0-4 3-6 8-6 0 4-3 6-8 6ZM12 13c0-3-2-5-7-5 0 3 2 5 7 5Z"/>',
+ forests:'<path d="M12 3 5 13h4l-3 5h12l-3-5h4Z"/><path d="M12 18v3"/>',
+ wildlife:'<circle cx="6.5" cy="10" r="1.7"/><circle cx="10" cy="6" r="1.7"/><circle cx="14.5" cy="6" r="1.7"/><circle cx="18" cy="10" r="1.7"/><path d="M8 17.5c0-3 2-6 4.2-6s4.3 3 4.3 6c0 2-2 2.8-4.3 2.4C10 20.3 8 19.5 8 17.5Z"/>',
+ 'early-warning':'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4Z"/><path d="M10 21h4"/>',
+ coasts:'<path d="M12 4v9M8 7l4 2 4-2"/><path d="M12 13l-4 5M12 13l4 5M12 13v5"/><path d="M2 21q2.5-1.5 5 0t5 0 5 0 5 0"/>',
+ livelihoods:'<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v4c0 1.4 3 2.5 7 2.5s7-1.1 7-2.5V6M5 10v4c0 1.4 3 2.5 7 2.5s7-1.1 7-2.5v-4M5 14v4c0 1.4 3 2.5 7 2.5s7-1.1 7-2.5v-4"/>'};
+const ic=(k,cls)=>ICP[k]?`<svg class="ic${cls?' '+cls:''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICP[k]}</svg>`:'';
+const QSHORT={hazards:'Hazards',actions:'Actions',techniques:'Techniques',works:'What works',future:'Future'};
+function firstSent(h){const t=(h||'').replace(/<(?!\/?strong\b)[^>]+>/g,'');const re=/[.!?](?:<\/strong>)?(?=\s+(?:<strong>)?[A-Z(])/g;let out='',m,start=0,count=0;
+  while((m=re.exec(t))){const piece=t.slice(start,m.index+m[0].length);out+=piece;start=m.index+m[0].length;count++;if(strip(out).length>=70)break}
+  if(!out)out=t;let o=out.trim();const op=(o.match(/<strong>/g)||[]).length,cl=(o.match(/<\/strong>/g)||[]).length;if(op>cl)o+='</strong>';return o}
+function keyPoints(e,qs){const li=qs.map(q=>{const s=e.q[q[0]];const b=s&&s.blocks[0];if(!b||b.t!=='p'||/^<strong>(Verdict|Gap)/.test(b.h))return '';
+  return `<li><a href="#${e.id}" data-jump="q-${q[0]}">${ic(q[0])}<span><b>${QSHORT[q[0]]}</b> ${firstSent(b.h)}</span></a></li>`}).join('');
+  return li?`<section class="keypts" aria-label="Key points"><h2>Key points</h2><ul>${li}</ul></section>`:''}
+function rowScore(r,ci,ei){const L=ci>=0?LVL(strip(r[ci]).trim()):null;const cs={'High':5,'Medium–High':4,'Medium':3,'Low–Medium':2,'Low':1}[L]||0;
+  let es=0;if(ei>=0){const lo=strip(r[ei]).toLowerCase().trim();es=/^yes/.test(lo)?3:/^(partly|promising|likely)/.test(lo)?2:/^(no|not yet)/.test(lo)?0:1}
+  return cs*10+es}
 function table(b,hl,noClip,qk){
   const head=b.head.map(h=>strip(h).toLowerCase());
   const ci=head.findIndex(h=>h.startsWith('confidence'));
   const si=head.map((h,i)=>/^sources?/.test(h)?i:-1).filter(i=>i>=0);
-  const clip=!noClip&&!hl&&b.rows.length>ROWS_SHOWN+1;const ei=head.findIndex(h=>h.startsWith('effective'));
-  const body=b.rows.map((r,ri)=>`<tr${clip&&ri>=ROWS_SHOWN?' class="more"':''}>`+r.map((c,i)=>{
+  const ei=head.findIndex(h=>h.startsWith('effective'));const clip=!noClip&&!hl&&b.rows.length>ROWS_SHOWN;
+  let order=b.rows.map((r,i)=>i),k=b.rows.length;
+  if(clip){const sc=b.rows.map(r=>rowScore(r,ci,ei));const srt=order.slice().sort((a,c)=>sc[c]-sc[a]||a-c);k=4;while(k<6&&sc[srt[k]]>=sc[srt[3]])k++;
+    const top=new Set(srt.slice(0,k));order=srt.slice(0,k).concat(order.filter(i=>!top.has(i)))}
+  const body=order.map((ri,pos)=>[b.rows[ri],ri,pos]).map(([r,ri,pos])=>`<tr${clip&&pos>=k?' class="more"':''}>`+r.map((c,i)=>{
     let v=i===ci?confCell(c,si.length?r[si[0]]:'',b.why&&b.why[ri],qk):i===ei?effCell(c):c; if(hl) v=highlight(v,hl);
     const cls=[si.includes(i)?'src-c':'',i===0&&strip(c).length>70?'long':''].filter(Boolean).join(' ');
     return `<td data-l="${esc(strip(b.head[i]))}"${cls?` class="${cls}"`:''}>${v}</td>`}).join('')+'</tr>').join('');
-  return `<div class="tbl blk${clip?' clip':''}"><table><thead><tr>${b.head.map((h,i)=>`<th${si.includes(i)?' class="src-h"':''}>${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>${clip?`<button type="button" class="morebtn" data-n="${b.rows.length}">Show all ${b.rows.length} rows</button>`:''}</div>`;
+  return `<div class="tbl blk${clip?' clip':''}"><table><thead><tr>${b.head.map((h,i)=>`<th${si.includes(i)?' class="src-h"':''}>${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>${clip?`<div class="clipbar"><span class="clipnote">Showing the ${k} strongest of ${b.rows.length} findings (highest confidence${ei>=0?' and clearest results':''} first).</span><button type="button" class="morebtn" data-n="${b.rows.length}">Show all ${b.rows.length} rows</button></div>`:''}</div>`;
 }
-function wireMore(root){root.querySelectorAll('.morebtn').forEach(btn=>btn.onclick=()=>{const t=btn.parentElement;const open=t.classList.toggle('clip');btn.textContent=open?`Show all ${btn.dataset.n} rows`:'Show fewer rows'})}
+function wireMore(root){root.querySelectorAll('.morebtn').forEach(btn=>btn.onclick=()=>{const t=btn.closest('.tbl');const open=t.classList.toggle('clip');btn.textContent=open?`Show all ${btn.dataset.n} rows`:'Show fewer rows'})}
 function isVerdict(h){return /^<strong>(Verdict|Gap)/.test(h)}
 function blocks(bs,hl,noClip,qk){
   return (bs||[]).map((b,i)=>{
@@ -557,14 +756,21 @@ function confSummary(bs){
 }
 const confChips=c=>`${c.h?`<span class="conf c-hi">${c.h} high</span> `:''}${c.m?`<span class="conf c-med">${c.m} med</span> `:''}${c.l?`<span class="conf c-lo">${c.l} low</span>`:''}`;
 const rowCount=e=>Object.values(e.q).reduce((n,s)=>n+(s.blocks||[]).filter(b=>b.t==='table').reduce((a,b)=>a+b.rows.length,0),0);
-function setNav(k){document.querySelectorAll('nav.main a').forEach(a=>{if(a.dataset.nav===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function setNav(k,sub){if(k==='scores'){k='compare';sub='sco'}if(k==='compare'&&!sub)sub='cmp';if(k==='evidence')k='about';
+  document.querySelectorAll('nav.main [data-nav]').forEach(a=>{if(a.dataset.nav===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('nav.main .ddm a').forEach(a=>{if(k==='compare'&&a.dataset.sub===sub)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});closeDD()}
+function closeDD(){const d=document.querySelector('.navdd');if(d){d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false')}}
+(function(){const d=document.querySelector('.navdd');if(!d)return;const b=d.querySelector('button');
+  b.addEventListener('click',e=>{e.stopPropagation();const o=!d.classList.contains('open');d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+  document.addEventListener('click',e=>{if(!e.target.closest('.navdd'))closeDD()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDD()});})();
 
 /* ---------- map (Natural Earth borders + WWF landscape outlines) ---------- */
 let M=null;
 const ISO={AGO:'angola',BWA:'botswana',NAM:'namibia',ZMB:'zambia',ZWE:'zimbabwe',KEN:'kenya',TZA:'tanzania',CAF:'central-african-republic',CMR:'cameroon',COD:'dr-congo',GAB:'gabon',COG:'republic-of-congo',MOZ:'mozambique',MDG:'madagascar',UGA:'uganda',RWA:'rwanda'};
 const LMAP={'Kaza Landscape':['kaza-landscape','kaza','KAZA'],'SOKNOT Landscape':['soknot-landscape','soknot','SOKNOT'],'Tridom':['congo-basin-landscape','congo','TRIDOM'],'TNS':['congo-basin-landscape','congo','TNS'],
- 'Greater Virunga Landscape':['greater-virunga-landscape','virunga','Greater Virunga'],'Salonga Landscape':['salonga-national-park','salonga','Salonga']};
-const LBL_OFF={'Kaza Landscape':[-30,-26],'SOKNOT Landscape':[34,-44],'Tridom':[-58,-10],'TNS':[18,-34],'Greater Virunga Landscape':[44,-30],'Salonga Landscape':[-20,26]};
+ 'Greater Virunga Landscape':['greater-virunga-landscape','virunga','Greater Virunga'],'Salonga Landscape':['salonga-national-park','salonga','Salonga'],'Ruvuma Landscape':['ruvuma-landscape','ruvuma','Ruvuma']};
+const LBL_OFF={'Kaza Landscape':[-30,-26],'SOKNOT Landscape':[34,-44],'Tridom':[-58,-10],'TNS':[18,-34],'Greater Virunga Landscape':[44,-30],'Salonga Landscape':[-20,26],'Ruvuma Landscape':[40,10]};
 const ENT_LAND={};Object.entries(LMAP).forEach(([n,[id]])=>(ENT_LAND[id]=ENT_LAND[id]||[]).push(n));
 const CL_OFF={GAB:[-16,14],COG:[26,2],CAF:[0,0],RWA:[0,0]};
 const shortName=n=>n.replace('Central African Republic','CAR').replace('Central African Rep.','CAR').replace('Republic of Congo','Rep. Congo').replace('Dem. Rep. Congo','DR Congo');
@@ -667,8 +873,10 @@ function home(){
     <div class="groups">${gcards}</div>
   </div>
   <h2 style="margin-top:34px;font-size:20px;text-transform:uppercase">Or start from a question</h2>
-  <div class="qgrid">${Q.map((q,i)=>`<a class="qcard" href="#compare-${q[0]}"><span class="n">Q${i+1}</span><b>${q[1]}</b><span>${q[2]}</span></a>`).join('')}</div>
-  <div class="bonus-teaser"><h2>Bonus points</h2><p>${(()=>{const n=Object.keys(D.about).filter(isBonus).length;return (['One','Two','Three','Four','Five'][n-1]||n)+(n===1?' extra':' extras')})()}: which landscape is most vulnerable on one common scale, and nine techniques from elsewhere in East Africa that could be tried here.</p><a href="#bonus">Read them</a></div>`;
+  <div class="qgrid">${Q.map((q,i)=>`<a class="qcard" href="#compare-${q[0]}"><span class="n">${ic(q[0])}Q${i+1}</span><b>${q[1]}</b><span>${q[2]}</span></a>`).join('')}</div>
+  <h2 style="margin-top:34px;font-size:20px;text-transform:uppercase">Or start from a theme</h2>
+  <div class="thstrip">${(themeMatrix(),TH).map(t=>`<a class="${t.kind}" href="#theme/${t.id}">${ic(t.id)}${esc(t.name)}</a>`).join('')}<a href="#themes">All themes and the overview grid →</a></div>
+  <div class="bonus-teaser"><h2>Compare and more</h2><p>Which landscape is most vulnerable on one common scale, how the countries score on the ND-GAIN Index, and techniques and lessons from other places that could be tried here.</p><a href="#vulnerability">Compare landscapes</a><a href="#bonus">Additional information</a></div>`;
   mapCard(null);
   app.querySelectorAll('.hz, .chip').forEach(a=>{a.addEventListener('mouseenter',()=>hoverMap(a.dataset.id));a.addEventListener('focus',()=>hoverMap(a.dataset.id))});
   app.querySelector('.mapbox').addEventListener('mouseleave',()=>hoverMap(null));
@@ -676,7 +884,7 @@ function home(){
     if(z==='all')zoomTo([[0,0],[M.w,M.h]],0);else if(z==='swio'){zoomTo(M.swioB,30);hoverMap('south-west-indian-ocean-seascape')}else{const l=M.landscapes.find(x=>x.name===z);zoomTo(l.b,l.km2<30000?60:30);hoverMap(LMAP[l.name][0])}});
   if(M)enableZoom(app.querySelector('.mapbox'));
 }
-const KEYLINE=`<p class="keyline"><b>How to read the tables:</b> <span class="tag tag-off">Official</span> government source · <span class="tag tag-oth">Other</span> evaluations, studies and similar · confidence <span class="conf c-hi">High</span> → <span class="conf c-lo">Low</span>; tap or hover a confidence badge to see why. <a href="#about">More</a></p>`;
+const KEYLINE=`<p class="keyline"><b>How to read the tables:</b> <span class="tag tag-off">Official</span> government source · <span class="tag tag-oth">Other</span> evaluations, studies and similar · <span class="tag tag-wwf">WWF</span> WWF's own or co-written reports · confidence <span class="conf c-hi">High</span> → <span class="conf c-lo">Low</span>; tap or hover a confidence badge to see why. <a href="#about">More</a></p>`;
 const WORKSNOTE=`<p class="keyline">For "what works", confidence follows a stricter rule: how strong the evidence is that the technique works. A project's own report is never rated above Low–Medium.</p>`;
 function landOf(g){return g.entities.find(x=>x.kind==='landscape')}
 function sibNav(e,g){const sib=g.entities;const i=sib.indexOf(e);const pv=sib[i-1],nx=sib[i+1];
@@ -687,18 +895,19 @@ function place(e){
   const g=D.groups.find(x=>x.id===e.group);
   const qs=Q.filter(q=>e.q[q[0]]);
   const [first,...rest]=e.intro;
-  const glance=qs.map(q=>{const s=e.q[q[0]];const c=confSummary(s.blocks);const v=verdictOf(s);return `<a class="gl" href="#${e.id}" data-jump="q-${q[0]}"><span class="t">${qLab(e,q).join(' ')}</span><span>${confChips(c)||'<span class="v">No table</span>'}</span>${v?`<span class="v">${esc(v)}</span>`:''}</a>`}).join('');
+  const glance=qs.map(q=>{const s=e.q[q[0]];const c=confSummary(s.blocks);const v=verdictOf(s);return `<a class="gl" href="#${e.id}" data-jump="q-${q[0]}"><span class="t">${ic(q[0])}${qLab(e,q).join(' ')}</span><span>${confChips(c)||'<span class="v">No table</span>'}</span>${v?`<span class="v">${esc(v)}</span>`:''}</a>`}).join('');
   const lnd=landOf(g);
   let h=`<div class="crumb"><a href="#map">Map</a><span>›</span>${lnd&&lnd!==e?`<a href="#${lnd.id}">${esc(g.title)}</a>`:`<span>${esc(g.title)}</span>`}</div>
   <div class="place-h" style="--gc:${GCOL[e.group]}"><h1>${esc(e.name)}</h1><span class="kind">${e.kind}</span></div>${g.entities.length>1?sibChips(e,g):''}
   ${(()=>{const pan=e.kind==='landscape'?landscapePanel(e):countryPanel(e);return `<div class="introgrid${pan?'':' nopanel'}"><div class="introtext"><div class="prose">${blocks(first?[first]:[])}</div>
   ${rest.length?`<details class="intro-more"><summary>More background and how good the sources are</summary><div class="prose" style="margin-top:8px">${blocks(rest,null,true)}</div></details>`:''}</div>${pan?`<aside class="introside">${pan}</aside>`:''}</div>`})()}
+  ${keyPoints(e,qs)}
   <h2 style="font-size:15px;text-transform:uppercase;margin-top:16px">At a glance</h2>
   <div class="glance">${glance}</div>
   ${ngCard(e)}
   ${e.sources.length?`<details class="src"><summary>Sources for this ${e.kind} (${e.sources.length} notes)</summary>${e.sources.map(s=>`<p>${s.h}</p>`).join('')}</details>`:''}
-  <nav class="qnav" aria-label="Questions">${qs.map(q=>`<a href="#${e.id}" data-jump="q-${q[0]}"><span class="qn">${qLab(e,q)[0]}</span><span class="qt"> ${qLab(e,q)[1]}</span></a>`).join('')}${NG&&NG.c[e.id]?`<a href="#${e.id}" data-jump="q-ndgain">Index score</a>`:''}<a href="#compare-${qs[0]?qs[0][0]:'hazards'}/${e.id}">Compare with others →</a></nav>`;
-  qs.forEach((q,qi)=>{const s=e.q[q[0]];h+=`<section class="q" id="q-${q[0]}"><h2><span class="n">${qLab(e,q)[0]}</span>${esc(strip(s.title))}</h2>${qi===0?KEYLINE:''}${q[0]==='works'?WORKSNOTE:''}${blocks(s.blocks,null,false,q[0])}</section>`});
+  <nav class="qnav" aria-label="Questions">${qs.map(q=>`<a href="#${e.id}" data-jump="q-${q[0]}">${ic(q[0])}<span class="qn">${qLab(e,q)[0]}</span><span class="qt"> ${qLab(e,q)[1]}</span></a>`).join('')}${NG&&NG.c[e.id]?`<a href="#${e.id}" data-jump="q-ndgain">Index score</a>`:''}<a href="#compare-${qs[0]?qs[0][0]:'hazards'}/${e.id}">Compare with others →</a></nav>`;
+  qs.forEach((q,qi)=>{const s=e.q[q[0]];h+=`<section class="q" id="q-${q[0]}"><h2>${ic(q[0],'big')}<span class="n">${qLab(e,q)[0]}</span>${esc(strip(s.title))}</h2>${qi===0?KEYLINE:''}${q[0]==='works'?WORKSNOTE:''}${blocks(s.blocks,null,false,q[0])}</section>`});
   h+=sibNav(e,g);
   app.innerHTML=h;wireMore(app);app.querySelectorAll('.minimap svg').forEach(sizeLabels);
   if(pendingHL){const p=pendingHL;pendingHL=null;const terms=p.terms;
@@ -751,7 +960,7 @@ function renderCmp(key){
     const s=e.q[key];
     if(!s){if(key==='techniques'&&e.q.works&&!q)out+=`<div class="cmp cmpnote" style="--gc:${GCOL[e.group]}"><b>${esc(e.name)}</b> <span class="eyebrow">${GSHORT[e.group]}</span> <span class="meta">Landscape-wide techniques are combined with Q4. See <a href="#compare-works">What works</a> or <a href="#${e.id}" >the ${esc(e.name)} page</a> (Q3–4).</span></div>`;return}
     let bs=s.blocks;
-    if(q){bs=bs.map(b=>b.t==='table'?{...b,rows:b.rows.filter(r=>strip(r.join(' ')).toLowerCase().includes(q))}:b).filter(b=>b.t==='table'?b.rows.length:strip(b.h||'').toLowerCase().includes(q)||strip((b.items||[]).join(' ')).toLowerCase().includes(q));if(!bs.length)return}
+    if(q){bs=bs.map(b=>{if(b.t!=='table')return b;const ix=b.rows.map((r,i)=>strip(r.join(' ')).toLowerCase().includes(q)?i:-1).filter(i=>i>=0);return {...b,rows:ix.map(i=>b.rows[i]),why:b.why?ix.map(i=>b.why[i]):null}}).filter(b=>b.t==='table'?b.rows.length:strip(b.h||'').toLowerCase().includes(q)||strip((b.items||[]).join(' ')).toLowerCase().includes(q));if(!bs.length)return}
     const rows=bs.filter(b=>b.t==='table').reduce((a,b)=>a+b.rows.length,0);const v=verdictOf(s);
     out+=`<details class="cmp" style="--gc:${GCOL[e.group]}" ${q?'open':''}><summary><b>${esc(e.name)}</b><span class="eyebrow">${GSHORT[e.group]}</span><span class="meta">${rows} rows ${confChips(confSummary(bs))}</span>${v&&!q?`<span class="gist">${esc(v)}</span>`:''}</summary><div class="inner">${blocks(bs,cmpState.q,false,key)}<p style="font-size:13px"><a href="#${e.id}">Open ${esc(e.name)} →</a></p></div></details>`;
   }));
@@ -760,8 +969,8 @@ function renderCmp(key){
 }
 /* ---------- ND-GAIN ---------- */
 let NG=null;
-const NGL={kaza:['KAZA','circle'],soknot:['SOKNOT','square'],congo:['Congo Basin','triangle'],virunga:['Greater Virunga','diamond'],outside:['Outside the landscapes','tridown']};
-const NGG={angola:'kaza',botswana:'kaza',namibia:'kaza',zambia:'kaza',zimbabwe:'kaza',kenya:'soknot',tanzania:'soknot','central-african-republic':'congo',cameroon:'congo','dr-congo':'congo',gabon:'congo','republic-of-congo':'congo',uganda:'virunga',rwanda:'virunga',mozambique:'outside',madagascar:'outside'};
+const NGL={kaza:['KAZA','circle'],soknot:['SOKNOT','square'],congo:['Congo Basin','triangle'],virunga:['Greater Virunga','diamond'],ruvuma:['Ruvuma','hex'],outside:['Outside the landscapes','tridown']};
+const NGG={angola:'kaza',botswana:'kaza',namibia:'kaza',zambia:'kaza',zimbabwe:'kaza',kenya:'soknot',tanzania:'soknot','central-african-republic':'congo',cameroon:'congo','dr-congo':'congo',gabon:'congo','republic-of-congo':'congo',uganda:'virunga',rwanda:'virunga',mozambique:'ruvuma',madagascar:'outside'};
 const NGS=[['food','Food'],['water','Water'],['health','Health'],['ecosystems','Ecosystems'],['habitat','Human habitat'],['infrastructure','Infrastructure']];
 const NGQ={red:['More vulnerable, less ready','The group with the greatest need for both adaptation and investment in readiness'],yellow:['Less vulnerable, less ready','Lower vulnerability, but adaptation may lag because readiness is low'],blue:['More vulnerable, more ready','High need, but better placed to use adaptation money'],green:['Less vulnerable, more ready','Better placed overall']};
 const ngName=id=>ENT[id]?ENT[id].name:id;
@@ -770,6 +979,7 @@ function shape(kind,x,y,r,cls,attrs){const s=r*1.1;switch(kind){
  case 'square':return `<rect class="${cls}" x="${x-s*.85}" y="${y-s*.85}" width="${s*1.7}" height="${s*1.7}" rx="1.5" ${attrs}/>`;
  case 'triangle':return `<path class="${cls}" d="M${x},${y-s*1.1}L${x+s},${y+s*.75}L${x-s},${y+s*.75}Z" ${attrs}/>`;
  case 'tridown':return `<path class="${cls}" d="M${x},${y+s*1.1}L${x+s},${y-s*.75}L${x-s},${y-s*.75}Z" ${attrs}/>`;
+ case 'hex':{const p=[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i;return (x+s*1.05*Math.cos(a)).toFixed(1)+','+(y+s*1.05*Math.sin(a)).toFixed(1)});return `<path class="${cls}" d="M${p.join('L')}Z" ${attrs}/>`}
  case 'diamond':return `<path class="${cls}" d="M${x},${y-s*1.2}L${x+s*1.1},${y}L${x},${y+s*1.2}L${x-s*1.1},${y}Z" ${attrs}/>`;
  default:return `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}" ${attrs}/>`}}
 function ngSpark(c){const ys=Object.keys(c.trend).sort();const vs=ys.map(y=>c.trend[y]);const W=300,H=86,L=30,R=8,T=8,B=18;
@@ -834,41 +1044,61 @@ function scores(){setNav('scores');if(!NG){app.innerHTML='<p class="empty">The i
  const wire=()=>app.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{const k=b.dataset.sort;ngSort={k,dir:ngSort.k===k?-ngSort.dir:(k==='ch'||k.startsWith('s_')?-1:1)};document.getElementById('ngtab').innerHTML=table();wire()});
  wire();window.scrollTo(0,0)}
 
-const isBonus=k=>k.startsWith('side-note')&&!/nd-gain/.test(k);
+const isBonus=k=>k.startsWith('side-note')&&!/nd-gain|comparing-climate-vulnerability/.test(k);
+const VULK='side-note-comparing-climate-vulnerability-across-the-landscapes';
 function bonus(){
   setNav('bonus');
-  const keys=Object.keys(D.about).filter(isBonus);
-  const col=['var(--other)','var(--kaza)','var(--virunga)'];
-  app.innerHTML=`<div class="eyebrow">Bonus points</div><h1 class="h1" style="font-size:clamp(26px,4vw,38px)">${['One','Two','Three','Four','Five'][keys.length-1]||keys.length} extras beyond the five questions</h1><p class="lede">Findings that sit across the landscapes rather than inside one country.</p>
-  <div class="bonus">${keys.sort().map((k,i)=>{const a=D.about[k];const [srcB,...more]=a.blocks;return `<article class="bcard" style="--bc:${col[i%2]}"><div class="eyebrow">Bonus ${i+1}</div><h2>${esc(a.title.replace(/^Side note:\s*/i,'').replace(/^./,c=>c.toUpperCase()))}</h2>${srcB?`<p class="src-line">${srcB.h}</p>`:''}${blocks(more)}${/nd-gain/.test(k)?'<p><a href="#scores"><b>See the chart and sortable table →</b></a></p>':''}</article>`}).join('')}</div>`;
+  const keys=Object.keys(D.about).filter(isBonus).sort();
+  const card=(k,eb)=>{const a=D.about[k];const [srcB,...more]=a.blocks;return `<article class="bcard">${eb?`<div class="eyebrow">${eb}</div>`:''}<h2>${esc(a.title.replace(/^Side note:\s*/i,'').replace(/^./,c=>c.toUpperCase()))}</h2>${srcB?`<p class="src-line">${srcB.h}</p>`:''}${blocks(more)}</article>`};
+  app.innerHTML=`<div class="eyebrow">Additional information</div><h1 class="h1" style="font-size:clamp(26px,4vw,38px)">Beyond the five questions</h1><p class="lede">Findings that sit outside any one country or landscape: techniques and lessons from other places. To compare landscapes by vulnerability or countries by index score, use the <b>Compare</b> menu.</p>
+  <div class="bonus">${keys.map(k=>card(k,'')).join('')}</div>`;
+  wireMore(app);window.scrollTo(0,0);
+}
+function vulnerability(){
+  setNav('compare','vul');const a=D.about[VULK];if(!a){app.innerHTML='<p class="empty">Not available.</p>';return}
+  const [srcB,...more]=a.blocks;
+  app.innerHTML=`<div class="eyebrow">Compare</div><h1 class="h1" style="font-size:clamp(26px,4vw,38px)">Compare landscapes by vulnerability</h1>${srcB?`<p class="lede">${srcB.h}</p>`:''}<div class="prose bvul">${blocks(more)}</div>
+  <p class="lede" style="font-size:14px;margin-top:18px">Also in Compare: <a href="#compare-hazards">compare areas by questions</a> · <a href="#scores">compare countries by ND-GAIN Index</a>.</p>`;
   wireMore(app);window.scrollTo(0,0);
 }
 function library(){
   setNav('library');
   app.innerHTML=`<div class="eyebrow">Document library</div><h1 class="h1" style="font-size:clamp(26px,4vw,38px)">Sources used in the analysis</h1>
-  <p class="lede">Every source note from the working doc, grouped by place. Links go to the original where it is public. Copies of open government and UN documents will be added in a later version.</p>
-  <div class="toolbar"><div class="seg" role="group" aria-label="Type">${[['all','All'],['off','Official'],['oth','Other']].map(([k,n])=>`<button type="button" data-t="${k}" aria-pressed="${k==='all'}">${n}</button>`).join('')}</div>
+  <p class="lede">All documents, grouped by landscape and then by country. Each place lists the source notes used in its analysis and any further documents collected. Links go to the original where it is public.</p>
+  <div class="toolbar"><div class="seg" role="group" aria-label="Type">${[['all','All'],['off','Official'],['oth','Other'],['wwf','WWF']].map(([k,n])=>`<button type="button" data-t="${k}" aria-pressed="${k==='all'}">${n}</button>`).join('')}</div>
   <label class="search"><span class="eyebrow" style="display:block;margin-bottom:4px">Search sources</span><input id="lib-search" type="search" placeholder="e.g. NDC, CCDR, evaluation, OKACOM"></label></div><div id="lib-list"></div>`;
   let st={t:'all',q:''};
   const render=()=>{let out='';const toc=[];const q=st.q.toLowerCase();
-    D.groups.forEach(g=>{let gi='';g.entities.forEach(e=>{const items=e.sources.filter(s=>{const tx=s.h.toLowerCase();if(q&&!strip(tx).includes(q))return false;if(st.t==='off'&&!tx.includes('tag-off'))return false;if(st.t==='oth'&&!tx.includes('tag-oth'))return false;return true});
-      items.forEach(s=>{gi+=`<div class="lib-item"><div class="where"><a href="#${e.id}">${esc(e.name)}</a></div>${highlight(s.h,st.q)}</div>`})});
-      if(gi){const n=(gi.match(/class="lib-item"/g)||[]).length;out+=`<details class="lib-group" id="lib-${g.id}"${q?' open':''}><summary><h2>${esc(g.title)}</h2><span class="meta">${n} source notes</span></summary>${gi}</details>`;toc.push([g.id,g.title,n])}});
-    const tail=(D.libraryTail||[]).map(b=>{if(b.t==='ul'){const its=b.items.filter(i=>!q||strip(i).toLowerCase().includes(q));return its.length?`<div class="lib-item"><ul>${its.map(i=>`<li>${highlight(i,st.q)}</li>`).join('')}</ul></div>`:''}if(b.t==='p'&&(!q||strip(b.h).toLowerCase().includes(q)))return `<p class="prose" style="margin:14px 0 6px">${b.h}</p>`;return ''}).join('');
-    if(tail&&st.t==='all')out+=`<div class="lib-group"><h2>Reading list kept in the doc</h2>${tail}</div>`;
-    const tocH=toc.length?`<nav class="libtoc" aria-label="Groups">${toc.map(([id,ti,n])=>`<a href="#library" data-open="lib-${id}">${esc(ti)} <span class="meta">${n}</span></a>`).join('')}<button type="button" class="switch" id="lib-all">Open all</button></nav>`:'';
+    const ok=h=>{const tx=h.toLowerCase();if(q&&!strip(tx).includes(q))return false;if(st.t!=='all'&&!tx.includes('tag-'+st.t))return false;return true};
+    const list=its=>{let h='',ul=[];const flush=()=>{if(ul.length)h+=`<ul class="libul">${ul.join('')}</ul>`;ul=[]};
+      its.forEach(i=>{if(i.startsWith('##')){flush();h+=`<h4 class="libsub">${esc(i.slice(2))}</h4>`}else ul.push(`<li>${highlight(i,st.q)}</li>`)});flush();return h};
+    const sect=(its)=>{const keep=[];its.forEach((i,k)=>{if(i.startsWith('##')){keep.push(i);return}if(ok(i))keep.push(i)});
+      const cleaned=keep.filter((i,k)=>!(i.startsWith('##')&&(k===keep.length-1||keep[k+1].startsWith('##'))));return cleaned};
+    D.groups.forEach(g=>{let gi='',gn=0;
+      g.entities.forEach(e=>{const notes=e.sources.map(x=>x.h).filter(ok);const docs=sect((D.libPlace||{})[e.id]||[]);const n=notes.length+docs.filter(i=>!i.startsWith('##')).length;if(!n)return;gn+=n;
+        const label=e.kind==='landscape'?'Landscape-wide':e.name;
+        gi+=`<details class="lib-ent"${q?' open':''}><summary><b>${esc(label)}</b><span class="meta">${n}</span><a class="libgo" href="#${e.id}">Open page →</a></summary><div class="libbody">
+          ${notes.length?`<h4 class="libsub">Source notes from the analysis</h4><ul class="libul">${notes.map(h=>`<li>${highlight(h,st.q)}</li>`).join('')}</ul>`:''}
+          ${docs.length?`<h4 class="libsub">Further documents</h4>${list(docs)}`:''}</div></details>`});
+      if(gn){const m=g.title.match(/\(([^)]*)\)\s*$/);out+=`<details class="lib-group" id="lib-${g.id}" style="--gc:${GCOL[g.id]}"${q?' open':''}><summary><h2>${esc(GSHORT[g.id]||g.title)}</h2>${m?`<span class="libcs">${esc(m[1])}</span>`:''}<span class="meta">${gn}</span></summary>${gi}</details>`;toc.push([g.id,GSHORT[g.id]||g.title,gn,GCOL[g.id]])}});
+    (D.libExtra||[]).forEach(x=>{const its=sect(x.items);const n=its.filter(i=>!i.startsWith('##')).length;if(!n)return;out+=`<details class="lib-group lib-x" id="lib-${x.id}"${q?' open':''}><summary><h2>${esc(x.title)}</h2><span class="meta">${n}</span></summary><div class="libbody">${list(its)}</div></details>`;toc.push([x.id,x.title.replace(/ \(.*\)$/,''),n,null])});
+    const tocH=toc.length?`<nav class="libtoc" aria-label="Jump to">${toc.map(([id,ti,n,c])=>`<a href="#library" class="chip${c?' sw':''}" ${c?`style="--gc:${c}"`:''} data-open="lib-${id}">${esc(ti)} <span class="meta">${n}</span></a>`).join('')}<button type="button" class="switch" id="lib-all">Open all</button></nav>`:'';
     document.getElementById('lib-list').innerHTML=out?tocH+out:`<p class="empty">No sources match.</p>`;
     const L=document.getElementById('lib-list');L.querySelectorAll('[data-open]').forEach(a=>a.onclick=ev=>{ev.preventDefault();const d=document.getElementById(a.dataset.open);d.open=true;d.scrollIntoView({block:'start'})});
-    const ab=document.getElementById('lib-all');if(ab)ab.onclick=()=>{const all=[...L.querySelectorAll('details.lib-group')];const open=!all.every(d=>d.open);all.forEach(d=>d.open=open);ab.textContent=open?'Close all':'Open all'}};
+    const ab=document.getElementById('lib-all');if(ab)ab.onclick=()=>{const all=[...L.querySelectorAll('details')];const open=!all.every(d=>d.open);all.forEach(d=>d.open=open);ab.textContent=open?'Close all':'Open all'}};
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.t=b.dataset.t;app.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===st.t));render()});
   const inp=document.getElementById('lib-search');let t;inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{st.q=inp.value.trim();render()},180)});
   render();
 }
-function about(){
+function about(jump){
   setNav('about');
-  const order=['how-to-read-this-doc','source-status','what-to-find-next','which-documents-answer-which-question'];
-  app.innerHTML=`<div class="eyebrow">Sources, method and confidence levels</div><h1 class="h1" style="font-size:clamp(26px,4vw,38px);margin-bottom:14px">About the data</h1>`+order.filter(k=>D.about[k]).map(k=>`<section class="q"><h2>${esc(D.about[k].title)}</h2>${blocks(D.about[k].blocks)}</section>`).join('');
-  wireMore(app);window.scrollTo(0,0);
+  const order=[['how-to-read-this-doc','How to read this site'],['source-status',null],['which-documents-answer-which-question',null],['what-to-find-next',null]];
+  const toc=[['evidence-base','Evidence base'],...order.filter(([k])=>D.about[k]).map(([k,t])=>[k,t||D.about[k].title])];
+  app.innerHTML=`<div class="eyebrow">Sources, method and confidence levels</div><h1 class="h1" style="font-size:clamp(26px,4vw,38px);margin-bottom:14px">About the data</h1>
+  <nav class="libtoc" aria-label="On this page">${toc.map(([id,t])=>`<a class="chip" href="#about" data-to="${id}">${esc(t)}</a>`).join('')}</nav>
+  <section class="q" id="evidence-base"><h2>Evidence base: what the analysis is built on</h2>${evidenceHTML()}</section>`+order.filter(([k])=>D.about[k]).map(([k,t])=>`<section class="q" id="${k}"><h2>${esc(t||D.about[k].title)}</h2>${blocks(D.about[k].blocks)}</section>`).join('');
+  app.querySelectorAll('[data-to]').forEach(c=>c.onclick=ev=>{ev.preventDefault();document.getElementById(c.dataset.to).scrollIntoView({block:'start'})});
+  wireMore(app);if(jump){const el=document.getElementById(jump);if(el){el.scrollIntoView({block:'start'});return}}window.scrollTo(0,0);
 }
 const tipEl=document.getElementById('tip');
 function showTip(el){const [a,b]=el.dataset.tip.split('|');tipEl.innerHTML=`<b>${esc(a)}</b>${b?esc(b):''}`;tipEl.classList.add('on');tipFor=el;
@@ -889,12 +1119,11 @@ function statStrip(){const s=D.stats;if(!s)return '';return `<div class="stats">
   <a class="stat" href="#evidence"><div class="v">~${fmt(Math.round(s.pages/100)*100)}</div><div class="l">pages</div></a>
   <a class="stat" href="#evidence"><div class="v">${fmt(s.findings)}</div><div class="l">findings, each with a source and confidence level</div></a>
   <a class="stat" href="#evidence"><div class="v">${fmt(s.webSources)}</div><div class="l">further web sources linked</div></a></div>`}
-function evidence(){
-  setNav('evidence');const s=D.stats;const T=Object.entries(s.byType);const maxD=Math.max(...T.map(([,v])=>v.docs));
+function evidenceHTML(){
+ const s=D.stats;const T=Object.entries(s.byType);const maxD=Math.max(...T.map(([,v])=>v.docs));
   const c=s.confidence,ct=(c.High||0)+(c.Medium||0)+(c.Low||0),pc=x=>Math.round(100*(x||0)/ct);
   const L=s.languages,lt=(L.EN||0)+(L.FR||0);
-  app.innerHTML=`<div class="eyebrow">Evidence base</div><h1 class="h1" style="font-size:clamp(26px,4vw,38px)">What the analysis is built on</h1>
-  <p class="lede">Every document sent for the analysis, counted once. Pages are PDF pages; a few text-only files are estimated.</p>
+  return `  <p class="lede">Every document sent for the analysis, counted once. Pages are PDF pages; a few text-only files are estimated.</p>
   <div class="stats">
    <div class="stat"><div class="v">${fmt(s.docs)}</div><div class="l">documents</div></div>
    <div class="stat"><div class="v">~${fmt(Math.round(s.pages/100)*100)}</div><div class="l">pages in those documents</div></div>
@@ -903,24 +1132,19 @@ function evidence(){
    <div class="stat"><div class="v">${fmt(s.findings)}</div><div class="l">findings in the tables</div></div>
    <div class="stat"><div class="v">~${fmt(Math.round(s.pageRefs/10)*10)}</div><div class="l">page references</div></div>
   </div>
-  <section class="q"><h2>Documents by type</h2>
-   <div class="bars">${T.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><div class="track"><div class="fill" style="width:${100*v.docs/maxD}%"></div></div><span class="n">${v.docs} docs · ${fmt(v.pages)} pp</span></div>`).join('')}</div></section>
-  <section class="q"><h2>How confident the findings are</h2>
+  <h3 class="cdh">Documents by type</h3>
+   <div class="bars">${T.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><div class="track"><div class="fill" style="width:${100*v.docs/maxD}%"></div></div><span class="n">${v.docs} docs · ${fmt(v.pages)} pp</span></div>`).join('')}</div>
+  <h3 class="cdh">How confident the findings are</h3>
    <div class="stack" role="img" aria-label="High ${c.High}, Medium ${c.Medium}, Low ${c.Low}"><span class="c-hi" style="width:${pc(c.High)}%">${pc(c.High)}%</span><span class="c-med" style="width:${pc(c.Medium)}%">${pc(c.Medium)}%</span><span class="c-lo" style="width:${pc(c.Low)}%">${pc(c.Low)}%</span></div>
    <p class="lede" style="font-size:14px">${fmt(c.High)} high, ${fmt(c.Medium)} medium and ${fmt(c.Low)} low. Point at or tap any confidence label in a table to see why it was given.</p>
-   <h3 class="cdh">What the levels mean</h3>
-   <p class="lede" style="font-size:14px">For hazards, actions, techniques and future plans (questions 1, 2, 3 and 5), confidence measures how clearly and specifically the source says it.</p>
-   <div class="tbl"><table><thead><tr><th>Level</th><th>Questions 1, 2, 3 and 5</th></tr></thead><tbody>${Object.entries(CONFDEF).filter(([k])=>LVL(k)===k).map(([k,v])=>`<tr><td>${confBadge(k)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>
-   <p class="lede" style="font-size:14px">For what works (question 4), a stricter rule applies: confidence measures how strong the evidence is that the technique works.</p>
-   <div class="tbl"><table><thead><tr><th>Level</th><th>Question 4: what works</th></tr></thead><tbody>${Object.entries(CONFDEF4).filter(([k])=>LVL(k)===k).map(([k,v])=>`<tr><td>${confBadge(k)}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>
+   <p class="lede" style="font-size:14px">What each level means is explained under <a href="#about" data-to="how-to-read-this-doc">How to read this site</a>.</p>
    <h3 class="cdh">Strength of the evidence behind a finding</h3>
    <p class="lede" style="font-size:14px">A clearly stated finding is not always strongly evidenced. As a rule of thumb, by type of source:</p>
-   <ul class="prose ngfind"><li><b>Stronger:</b> an independent evaluation, audit or peer-reviewed study.</li><li><b>Moderate:</b> analysis or modelling (for example a World Bank Country Climate and Development Report), an official government plan or submission (what the government reports or intends, not checked independently), or another secondary study or review.</li><li><b>Weaker:</b> a project's, agency's or government's own progress report, or the press; not independently checked.</li></ul></section>
-  <section class="q"><h2>Languages</h2>
+   <ul class="prose ngfind"><li><b>Stronger:</b> an independent evaluation, audit or peer-reviewed study.</li><li><b>Moderate:</b> analysis or modelling (for example a World Bank Country Climate and Development Report), an official government plan or submission (what the government reports or intends, not checked independently), or another secondary study or review.</li><li><b>Weaker:</b> a project's, agency's or government's own progress report, or the press; not independently checked.</li></ul>
+  <h3 class="cdh">Languages</h3>
    <div class="stack" role="img" aria-label="English ${L.EN}, French ${L.FR}"><span style="width:${100*L.EN/lt}%;background:var(--soft)">English ${L.EN}</span><span style="width:${100*L.FR/lt}%;background:var(--oth-bg);color:var(--oth)">French ${L.FR}</span></div>
-   <p class="lede" style="font-size:14px">French documents (Cameroon, CAR, DRC, Gabon, Republic of Congo, Madagascar, TRIDOM) were read in French and summarised in English.</p></section>
-  <section class="q"><h2>How to read these numbers</h2><div class="prose"><p>Documents were searched for the five questions and the relevant parts read closely; not every page of every document was read in full. ${fmt(s.linkedCells)} of the ${fmt(s.sourceCells)} source entries in the tables link straight to the document or to the list where it is published.</p></div></section>`;
-  window.scrollTo(0,0);
+   <p class="lede" style="font-size:14px">French documents (Cameroon, CAR, DRC, Gabon, Republic of Congo, Madagascar, TRIDOM) were read in French and summarised in English.</p>
+  <h3 class="cdh">How to read these numbers</h3><div class="prose"><p>Documents were searched for the five questions and the relevant parts read closely; not every page of every document was read in full. ${fmt(s.linkedCells)} of the ${fmt(s.sourceCells)} source entries in the tables link straight to the document or to the list where it is published.</p></div>`;
 }
 let IDX=null, pendingHL=null;
 function buildIndex(){IDX=[];
@@ -932,8 +1156,9 @@ function buildIndex(){IDX=[];
       if(b.t==='table')b.rows.forEach(r=>add({e,sec:'q-'+q[0],label:'Q'+(qi+1)+' '+q[1],title:strip(r[0]),text:r.map(strip).join(' · ')}));
       else if(b.t==='p')add({e,sec:'q-'+q[0],label:'Q'+(qi+1)+' '+q[1],title:/^Verdict/.test(strip(b.h))?'Verdict':'Note',text:strip(b.h)});
       else if(b.items)b.items.forEach(i=>add({e,sec:'q-'+q[0],label:'Q'+(qi+1)+' '+q[1],title:'Note',text:strip(i)}))})})}));
-  Object.entries(D.about).forEach(([k,a])=>a.blocks.forEach(b=>{const page=/nd-gain/.test(k)?'scores':k.startsWith('side-note')?'bonus':'about';const items=b.t==='table'?b.rows.map(r=>r.map(strip).join(' · ')):b.items?b.items.map(strip):[strip(b.h||'')];
-    items.forEach(t=>t&&add({e:null,page,label:page==='bonus'?'Bonus points':page==='scores'?'Scores':'About the data',title:a.title.replace(/^Side note:\s*/i,''),text:t}))}));
+  themeMatrix();TH.forEach(t=>add({e:null,page:'theme/'+t.id,label:'Theme',title:t.name,text:t.name+' · '+t.desc}));
+  Object.entries(D.about).forEach(([k,a])=>a.blocks.forEach(b=>{const page=/nd-gain/.test(k)?'scores':/comparing-climate-vulnerability/.test(k)?'vulnerability':k.startsWith('side-note')?'bonus':'about';const items=b.t==='table'?b.rows.map(r=>r.map(strip).join(' · ')):b.items?b.items.map(strip):[strip(b.h||'')];
+    items.forEach(t=>t&&add({e:null,page,label:page==='bonus'?'Additional information':page==='scores'?'Compare countries by ND-GAIN Index':page==='vulnerability'?'Compare landscapes by vulnerability':'About the data',title:a.title.replace(/^Side note:\s*/i,''),text:t}))}));
 }
 function snippet(t,terms){const lo=t.toLowerCase();let i=Math.min(...terms.map(w=>{const j=lo.indexOf(w);return j<0?1e9:j}));if(i>1e8)i=0;
   let s=Math.max(0,i-90),e=Math.min(t.length,i+200);return (s>0?'…':'')+t.slice(s,e)+(e<t.length?'…':'')}
@@ -944,7 +1169,7 @@ function searchView(){
   <div class="toolbar"><label class="search"><span class="eyebrow" style="display:block;margin-bottom:4px">Words to find (all must appear)</span><input id="sq" type="search" value="${esc(q)}" placeholder="e.g. Okavango flood, mangrove restoration, early warning Zambia"></label></div><div id="sres"></div>`;
   const inp=document.getElementById('sq');let t;inp.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{lastQ=inp.value.trim();document.getElementById('gq').value=lastQ;render()},200)});
   function render(){const terms=lastQ.toLowerCase().split(/\s+/).filter(w=>w.length>1);const box=document.getElementById('sres');
-    if(!terms.length){box.innerHTML='<p class="empty">Type at least one word. Results cover every country and landscape page, all five questions, source notes, bonus points and the guidance pages.</p>';return}
+    if(!terms.length){box.innerHTML='<p class="empty">Type at least one word. Results cover every country and landscape page, all five questions, source notes, additional information and the guidance pages.</p>';return}
     const hits=IDX.filter(x=>terms.every(w=>x.low.includes(w)));
     const shown=hits.slice(0,150);
     box.innerHTML=`<p class="eyebrow" style="margin:6px 0 12px">${hits.length} result${hits.length===1?'':'s'}${hits.length>150?' (first 150 shown)':''}</p>`+
@@ -958,14 +1183,94 @@ function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(!h||h==='map')return home();
   if(h.startsWith('compare-')){const [k,ids]=h.slice(8).split('/');if(Q.some(q=>q[0]===k)){cmpState.sel=(ids||'').split(',').filter(x=>ENT[x]);return compare(k)}}
+  if(h==='themes')return themesView();
+  if(h.startsWith('theme/')){themeMatrix();const [tid,pid]=h.slice(6).split('/');if(THI[tid])return themePage(tid,pid)}
   if(h==='library')return library();
   if(h==='about')return about();
   if(h==='bonus')return bonus();
+  if(h==='vulnerability')return vulnerability();
   if(h==='scores')return scores();
-  if(h==='evidence')return evidence();
+  if(h==='evidence')return about('evidence-base');
   if(h==='search')return searchView();
   if(ENT[h])return place(ENT[h]);
   app.innerHTML=`<p class="empty">There is no page called “${esc(h)}”. <a href="#map">Go to the map</a> or use the search box.</p>`;setNav('');
+}
+/* ---------- themes: the same five questions, read across places ---------- */
+let TH=[],THI={},THM=null;
+const lvl=n=>!n?0:n<=2?1:n<=5?2:n<=10?3:4;
+const LVLTXT=['none','1–2','3–5','6–10','11 or more'];
+function themeMatrix(){if(THM)return THM;TH=D.themes||[];TH.forEach(t=>THI[t.id]=t);THM={};TH.forEach(t=>THM[t.id]={});
+  D.groups.forEach(g=>g.entities.forEach(e=>Q.forEach(q=>{const s=e.q[q[0]];if(!s)return;s.blocks.forEach(b=>{if(b.t!=='table'||!b.tags)return;
+    b.tags.forEach(ts=>ts.forEach(t=>{if(!THM[t])return;const c=THM[t][e.id]=THM[t][e.id]||{n:0,q:{}};c.n++;c.q[q[0]]=(c.q[q[0]]||0)+1}))})})));
+  return THM}
+function themeHits(tid,pid){const out={};Q.forEach(q=>out[q[0]]=[]);
+  D.groups.forEach(g=>g.entities.forEach(e=>{if(pid&&e.id!==pid)return;Q.forEach(q=>{const s=e.q[q[0]];if(!s)return;
+    s.blocks.forEach(b=>{if(b.t!=='table'||!b.tags)return;const ix=b.tags.map((t,i)=>t.includes(tid)?i:-1).filter(i=>i>=0);if(!ix.length)return;
+      const last=out[q[0]][out[q[0]].length-1];const nb={...b,rows:ix.map(i=>b.rows[i]),why:b.why?ix.map(i=>b.why[i]):null};
+      if(last&&last.e===e)last.bs.push(nb);else out[q[0]].push({e,bs:[nb]})})})}));
+  return out}
+const nm=e=>e.name.replace(' (landscape-wide)',' (whole landscape)').replace(/ Seascape \(.*\)$/,' Seascape');
+const THKIND={hazard:['Climate hazards','Where each danger is a problem, and what is being done about it'],response:['Responses','Where each kind of action is used, and how well it works']};
+function thCount(tid){const X=themeMatrix()[tid];return [Object.values(X).reduce((a,c)=>a+c.n,0),Object.keys(X).length]}
+const TOTSET={kaza:['angola','botswana','namibia','zambia','zimbabwe'],soknot:['kenya','tanzania'],congo:['central-african-republic','cameroon','gabon','republic-of-congo','dr-congo'],salonga:['dr-congo'],virunga:['uganda','rwanda','dr-congo'],ruvuma:['mozambique','tanzania']};
+let TOTC=null;
+function themeTotals(){if(TOTC)return TOTC;TOTC={};const X=themeMatrix();const dup=new Set((D.themeDupes||[]).map(d=>d.slice(0,4).join('|')));
+  D.groups.forEach(g=>{const L=g.entities.find(e=>e.kind==='landscape');const mem=(TOTSET[g.id]||[]).filter(id=>D.groups.some(x=>x.entities.some(e=>e.id===id)));if(!L||!mem.length)return;
+    const r={};TH.forEach(t=>r[t.id]={land:0,rep:0,ctry:0,tot:0});
+    Q.forEach(q=>{const s=L.q[q[0]];if(!s)return;s.blocks.forEach((b,bi)=>{if(b.t!=='table'||!b.tags)return;b.tags.forEach((ts,ri)=>{const isd=dup.has([L.id,q[0],bi,ri].join('|'));ts.forEach(t=>{if(!r[t])return;r[t].land++;if(isd)r[t].rep++})})})});
+    TH.forEach(t=>{const c=r[t.id];c.ctry=mem.reduce((a,id)=>a+((X[t.id][id]||{}).n||0),0);c.tot=c.land-c.rep+c.ctry});
+    TOTC[g.id]={mem,r,name:nm(L)}});return TOTC}
+function totRow(g){const T=themeTotals()[g.id];if(!T)return '';const names=T.mem.map(id=>{const e=D.groups.flatMap(x=>x.entities).find(x=>x.id===id);return e?e.name:id}).join(', ');
+  return `<tr class="tot"><th scope="row" class="pl">Landscape total<span class="totsub">Landscape page + ${T.mem.length} countr${T.mem.length>1?"ies":"y"}, repeats once</span></th>${TH.map(t=>{const c=T.r[t.id];
+    return `<td class="hm tot"><span tabindex="0" data-tip="${esc(t.name+' · '+GSHORT[g.id]+' total|'+c.tot+' findings: '+c.land+' on the landscape page'+(c.rep?' ('+c.rep+' of them repeated on a country page, so not counted again)':'')+' + '+c.ctry+' on the country pages ('+names+').')}">${c.tot||'·'}</span></td>`}).join('')}</tr>`}
+function themesView(){
+  setNav('themes');const X=themeMatrix();
+  const ents=D.groups.flatMap(g=>g.entities);
+  const cards=Object.entries(THKIND).map(([k,[ti,sub]])=>`<h2 class="thk">${ti}</h2><p class="thsub">${sub}</p><div class="thcards">${TH.filter(t=>t.kind===k).map(t=>{const [n,p]=thCount(t.id);return `<a class="thcard ${k}" href="#theme/${t.id}"><b>${ic(t.id,'big')}${esc(t.name)}</b><span>${esc(t.desc)}</span><span class="meta">${n} findings · ${p} places</span></a>`}).join('')}</div>`).join('');
+  const head=`<tr><th scope="col" class="pl">Place</th>${TH.map(t=>`<th scope="col" class="vt ${t.kind}"><a href="#theme/${t.id}"><span>${esc(t.name)}</span></a></th>`).join('')}</tr>`;
+  const body=D.groups.map(g=>`<tr class="gsep" style="--gc:${GCOL[g.id]}"><th colspan="${TH.length+1}" scope="rowgroup">${esc(GSHORT[g.id])}</th></tr>`+g.entities.map(e=>`<tr><th scope="row" class="pl" style="--gc:${GCOL[g.id]}"><a href="#${e.id}">${esc(nm(e))}</a></th>${TH.map(t=>{const c=X[t.id][e.id],n=c?c.n:0;
+      if(!n)return `<td class="hm l0"><span aria-label="No findings">·</span></td>`;
+      const det=Q.filter(q=>c.q[q[0]]).map(q=>`${q[1]}: ${c.q[q[0]]}`).join('; ');
+      return `<td class="hm l${lvl(n)}"><a href="#theme/${t.id}/${e.id}" data-tip="${esc(t.name+' · '+e.name+'|'+n+' finding'+(n>1?'s':'')+'. '+det+'.')}" aria-label="${esc(t.name+', '+e.name+': '+n+' findings')}">${n}</a></td>`}).join('')}</tr>`).join('')+totRow(g)).join('');
+  app.innerHTML=`<div class="eyebrow">Explore by theme</div><h1 class="h1" style="font-size:clamp(26px,4vw,38px)">Themes</h1>
+  <p class="lede">The rest of the site is organised by place. Here the same findings are organised by topic. Pick a theme to see where it matters, what is being done, which techniques are used, what works, and what is planned, across every country and landscape.</p>
+  ${cards}
+  <h2 class="thk" style="margin-top:34px">Theme by place</h2>
+  <p class="thsub">How many findings each place has on each theme. A stronger colour means more findings, which usually means the theme is a bigger issue there or better documented. Click a number to open that slice.</p>
+  <div class="hmlegend" aria-hidden="true"><span>Findings:</span>${[1,2,3,4].map(i=>`<span class="sw"><i class="hm l${i}"></i>${LVLTXT[i]}</span>`).join('')}<span class="sw"><i class="hm l0">·</i>none</span></div>
+  <div class="hmwrap"><table class="hmtab"><caption class="sr">Number of findings on each theme for each place</caption><thead>${head}</thead><tbody>${body}</tbody></table></div>
+  <div class="thnote"><p><b>How to read the numbers.</b> Each number counts the findings (table rows) on one page that touch that theme. A landscape's row counts only its landscape-wide page, which covers the landscape as a unit: cross-border work, shared rivers, wildlife corridors, the landscape's own reports. Each country's row counts only that country's page, which draws on national sources and often covers the whole country, not just its part of the landscape. So <b>a landscape's number is not the total of its countries</b>, and the two are counted separately.</p>
+<p><b>Landscape total.</b> The grey "Landscape total" line under each landscape adds the landscape-wide page and its countries' pages. Some findings appear on both levels, for example the Sekute community conservation area on the KAZA and Zambia pages, or the Uganda wetlands project on the Greater Virunga and Uganda pages. These repeats (57 across the six landscapes, found by comparing the wording and figures of every row, then checked by hand) are counted only once. Countries that belong to more than one landscape (Tanzania, DR Congo, Mozambique) are counted in each of their landscapes, so the landscape totals cannot be added together.</p>
+<p><b>One finding, several themes.</b> Each row is tagged with every theme it mentions (a keyword list, checked by hand). A row on drought-tolerant crops counts under both Drought and Climate-smart farming, so a place's numbers add up to more than its number of findings. About one finding in ten (mostly on overall costs, plans and health) fits none of the themes and appears only on the place pages.</p>
+<p><b>Numbers show how much is documented, not how serious a problem is.</b> A high number can mean a big issue or simply rich sources; Namibia's low drought count reflects thinner sources (no NAP), not less drought. Patterns across a row are more telling: KAZA's landscape page has more wildlife findings (22) than any of its countries (3–11), because cross-border work is mostly about conservation, while farming and water adaptation are mostly run through national programmes. The South West Indian Ocean seascape has no total line, because it covers only the coast of its four countries.</p></div>`;
+  window.scrollTo(0,0);
+}
+function themePage(tid,pid){
+  setNav('themes');const X=themeMatrix()[tid],t=THI[tid];
+  const p=pid&&ENT[pid]&&X[pid]?ENT[pid]:null;
+  const H=themeHits(tid,p?p.id:null);const [total,nPlaces]=thCount(tid);
+  const ents=D.groups.flatMap(g=>g.entities).filter(e=>X[e.id]);
+  const isHaz=t.kind==='hazard';
+  const co={};D.groups.forEach(g=>g.entities.forEach(e=>Q.forEach(q=>{const s=e.q[q[0]];if(!s)return;s.blocks.forEach(b=>(b.tags||[]).forEach(ts=>{if(ts.includes(tid))ts.forEach(x=>{if(x!==tid)co[x]=(co[x]||0)+1})}))})));
+  const rel=Object.entries(co).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>`<a class="chip" href="#theme/${k}">${esc(THI[k].name)} <span class="meta">${n}</span></a>`).join(' ');
+  const qn=Q.map(q=>[q,H[q[0]].reduce((a,x)=>a+x.bs.reduce((m,b)=>m+b.rows.length,0),0)]);
+  let h=`<div class="crumb"><a href="#themes">Themes</a><span>›</span>${p?`<a href="#theme/${tid}">${esc(t.name)}</a><span>›</span><span>${esc(p.name)}</span>`:`<span>${esc(t.name)}</span>`}</div>
+  <div class="place-h th-h ${t.kind}"><h1>${ic(t.id,'h1')}${esc(t.name)}${p?` <span class="inplace">in ${esc(p.name)}</span>`:''}</h1><span class="kind">${isHaz?'Climate hazard':'Response'}</span></div>
+  <div class="introgrid"><div class="introtext"><p class="lede" style="margin-top:0">${esc(t.desc)}. ${p?`${qn.reduce((a,x)=>a+x[1],0)} findings for ${esc(p.name)}.`:`${total} findings across ${nPlaces} places.`}</p>
+    <p class="eyebrow" style="margin:14px 0 6px">${p?'Other places':'Where it comes up (number of findings); pick one to show it only'}</p><div class="chips">${p?`<a class="chip" href="#theme/${tid}"><b>All places</b></a> `:''}${ents.filter(e=>e!==p).map(e=>`<a class="chip sw" href="#theme/${tid}/${e.id}" style="--gc:${GCOL[e.group]}">${esc(nm(e))} <span class="meta">${X[e.id].n}</span></a>`).join(' ')}</div>
+    ${rel?`<p class="eyebrow" style="margin:14px 0 6px">Often found together with</p><div class="chips">${rel}</div>`:''}</div>
+    ${M?`<aside class="introside"><div class="minimap thmap">${mapSVG({vb:fitBox(unionB([...LS(),{b:M.swioB}]),25),mini:true})}</div><p class="thsub" style="margin-top:6px">${isHaz?'Shaded by the number of findings that name it as a hazard':'Shaded by the number of findings on this theme'}: the stronger the colour, the more findings. Click a place to show it only.</p></aside>`:''}</div>
+  ${KEYLINE}
+  <nav class="qnav" aria-label="Questions">${qn.map(([q,n],i)=>`<a href="#theme/${tid}${p?'/'+p.id:''}" data-jump="q-${q[0]}">${ic(q[0])}<span class="qn">Q${i+1}</span><span class="qt"> ${q[1]}</span> <span class="meta">${n}</span></a>`).join('')}${p?`<a href="#${p.id}">${esc(p.name)} page →</a>`:''}</nav>`;
+  Q.forEach((q,qi)=>{const L=H[q[0]];const n=qn[qi][1];
+    h+=`<section class="q" id="q-${q[0]}"><h2>${ic(q[0],'big')}<span class="n">Q${qi+1}</span>${esc(q[1])} <span class="meta" style="font-size:14px;font-weight:600">${n} finding${n===1?'':'s'}</span></h2>${q[0]==='works'?WORKSNOTE:''}`;
+    if(!L.length)h+=`<p class="empty-s">No findings on ${esc(t.name.toLowerCase())} for this question${p?' in '+esc(p.name):''}.</p>`;
+    L.forEach(x=>{h+=`<div class="thplace" style="--gc:${GCOL[x.e.group]}">${p?'':`<h3><a href="#${x.e.id}">${esc(x.e.name)}</a> <span class="eyebrow">${esc(GSHORT[x.e.group])}</span></h3>`}${x.bs.map(b=>table(b,null,false,q[0])).join('')}</div>`});
+    h+=`</section>`});
+  app.innerHTML=h;wireMore(app);
+  const svg=app.querySelector('.thmap svg');if(svg){sizeLabels(svg);svg.querySelectorAll('.hz').forEach(a=>{const id=a.dataset.id,c=X[id];const n=c?(isHaz?(c.q.hazards||0):c.n):0;a.classList.add('tl'+lvl(n));if(n){a.setAttribute('href','#theme/'+tid+'/'+id);a.setAttribute('data-tip',(ENT[id]?ENT[id].name:id)+'|'+n+' finding'+(n>1?'s':''))}else a.removeAttribute('href');if(p&&id===p.id)a.classList.add('sel')})}
+  app.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
+  window.scrollTo(0,0);
 }
 /* first mention of NAP on each page is written out in full */
 function expandNAP(){const tw=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('script,style,svg,details:not([open]) > :not(summary),.tbl.clip tr.more'))return NodeFilter.FILTER_REJECT;return /\bNAPs?\b/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
@@ -976,7 +1281,7 @@ function expandNAP(){const tw=document.createTreeWalker(app,NodeFilter.SHOW_TEXT
 let napT;new MutationObserver(()=>{clearTimeout(napT);napT=setTimeout(expandNAP,30)}).observe(app,{childList:true,subtree:true});
 
 window.addEventListener('hashchange',route);
-fetch('map.json').then(r=>r.ok?r.json():null).then(m=>{M=m;const hh=decodeURIComponent(location.hash.slice(1));if(D&&(!hh||hh==='map'||(ENT[hh]&&ENT[hh].kind==='landscape')))route()}).catch(()=>{});
+fetch('map.json').then(r=>r.ok?r.json():null).then(m=>{M=m;const hh=decodeURIComponent(location.hash.slice(1));if(D&&(!hh||hh==='map'||hh.startsWith('theme/')||(ENT[hh]&&ENT[hh].kind==='landscape')))route()}).catch(()=>{});
 fetch('ndgain.json').then(r=>r.ok?r.json():null).then(n=>{NG=n;const hh=decodeURIComponent(location.hash.slice(1));if(D&&(hh==='scores'||(ENT[hh]&&ENT[hh].kind==='country')))route()}).catch(()=>{});
 fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{D=d;try{d.about['how-to-read-this-doc'].blocks.filter(b=>b.t==='table'&&/level/i.test(strip(b.head[0]))).forEach(tb=>{const tgt=/question 4/i.test(strip(tb.head[1]))?CONFDEF4:CONFDEF;tb.rows.forEach(r=>tgt[strip(r[0]).trim()]=strip(r[1]).trim().replace(/([^.])$/,'$1.'))})}catch(e){}d.groups.forEach(g=>g.entities.forEach(e=>ENT[e.id]=e));route()}).catch(err=>{app.innerHTML=`<p class="empty">The analysis data did not load (${esc(err.message)}). Reload the page; if it keeps failing, the data file is missing from this version.</p>`});
 })();
